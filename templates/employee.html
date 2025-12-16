@@ -1,0 +1,24 @@
+<h2>Welcome {{name}}</h2>
+
+<form method="post">
+  <input type="date" name="date" required>
+  <input type="number" name="hours" placeholder="Hours" required>
+  <input name="work" placeholder="Work Description" required>
+  <button>Submit</button>
+</form>
+
+<h3>Your Timesheets</h3>
+<table border="1">
+<tr>
+  <th>Name</th><th>Date</th><th>Hours</th><th>Work</th><th>Status</th>
+</tr>
+{% for s in sheets %}
+<tr>
+  <td>{{s.name}}</td>
+  <td>{{s.date}}</td>
+  <td>{{s.hours}}</td>
+  <td>{{s.work}}</td>
+  <td>{{s.status}}</td>
+</tr>
+{% endfor %}
+</table>
